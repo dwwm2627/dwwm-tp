@@ -15,5 +15,5 @@ const message = document.querySelector('#message');
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   const firstName = field.value;
-  message.innerHTML = `Bienvenue, <strong>${firstName}</strong> !`;
+  message.textContent = `Bienvenue, ${firstName}!`;
 });
