@@ -18,6 +18,7 @@ button.addEventListener('click', ()=>{
     message.textContent = "Chargement...";
 // ETAPE 2 : DEUX SECONDES PLUS TARD
 // setTimeout : cette focntionn s'executera dans deux secondes
+
 setTimeout(()=>{
     // 2 secondes plus tard : le resume remplace l'attente
     message.textContent = `${MUSEUMS.length} musees`;
@@ -32,4 +33,10 @@ setTimeout(()=>{
         list.append(item);
     } 
 }, 2000);
+// ETAPE 4 - UNE LIGNE ECIRTE APRES QUI S'EXECUTE AVANT
+// ici apres setTimeout : executee AVANT son callback
+list.textContent='';
 })
+
+
+
