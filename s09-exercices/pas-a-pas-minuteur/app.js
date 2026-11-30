@@ -5,3 +5,14 @@ import { MUSEUMS } from '../data/musees-bretagne.js';
 import { museumLabel } from './logic.js';
 
 console.log('Données chargées :', MUSEUMS.length, 'musées', museumLabel);
+
+// ETAPE 1 - LE MESSAGE D'ATTENTE
+// le bouton de la page
+const button = document.querySelector('#action');
+// le paragraphe du message
+const message = document.querySelector("#message");
+// au clic : le visiteur sait que sa demande est partie
+button.addEventListener('click', ()=>{
+    // Tout de suite : le message d'attente...
+    message.textContent = "Chargement...";
+})
