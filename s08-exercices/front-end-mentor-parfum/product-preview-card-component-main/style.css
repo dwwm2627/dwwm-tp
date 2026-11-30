@@ -1,0 +1,179 @@
+/* 1-La base : initialisation minimale  */
+*, 
+*::before, 
+*::after{
+    box-sizing: border-box;
+}
+
+body{
+    margin:0;
+    line-height: 1.5;
+}
+
+img{
+    display: block;
+    max-width: 100%;
+}
+
+input,
+button{
+    font : inherit;
+}
+
+/* 2- Les variables : les couleurs du style-guide.md */
+:root{
+    --dark-cyan : hsl(158, 36%, 37%);
+    --cream: hsl(30, 38%, 92%);
+    --very-dark-blue: hsl(212, 21%, 14%);
+    --dark-grayish-blue: hsl(228, 12%, 48%);
+    --white : hsl(0,0%, 100%);
+    /* Couleur du survol, visible sur active-states,jpg */
+    --dark-green:hsl(158, 42%, 18%);
+    --radius:10px;
+}
+
+/* 3- la page : fond creme, carte au centre */
+body{
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.875rem; /*14px*/
+    font-weight: 500;
+    color: var(--dark-grayish-blue);
+    background-color: var(--cream);
+}
+
+main{
+    /* Toute la hauteur de la fenetre, carte centree avec Grid */
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+}
+
+/* 4- La carte, mobile d'abord : la photo au-dessus du texte */
+.card{
+    width: 100%;
+    max-width: 21.5rem; /*343px*/
+    background-color: var(--white);
+    border-radius: var(--radius);
+}
+
+/* La photo reprend les coins arrondis du haut de la carte */
+.card-image{
+    width: 100%;
+    /* height : auto garde ainsi les proportions (l'attribut height du HTML ne bloque plus) */
+    height: auto;
+    border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.card-body{
+    padding: 1.5rem;
+}
+
+.card-category{
+    margin:0;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+}
+
+.card-title{
+    margin : 0.75rem 0 1rem;
+    font-family: "Fraunces", serif;
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--very-dark-blue);
+}
+
+.card-text{
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Les deux prix sur une ligne, alignes sur leur base */
+.card-price{
+    display: flex;
+    align-items: center;
+    gap:1.25rem;
+    margin: 1.5rem 0 1.25rem;
+}
+
+.price-now{
+    font-family: "Fraunces", serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--dark-cyan);
+}
+
+.price-old{
+    font-size: 0.8125rem;
+}
+
+/* 5- Le bouton : icone et texte centres avec flexbox */
+.card-button{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap:0.75rem;
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--dark-cyan);
+    color: var(--white);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.card-button:hover,
+.card-button:focus-visible{
+    background-color: var(--dark-green);
+}
+
+/* 6- Ecran large : la photo bascule sur la gauche, le texte sur la droite */
+@media(min-width:48rem) {
+    .card{
+        max-width: 37.5rem; /*600px*/
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* la photo prend maintenant les coins arrondis de gauche */
+    .card-image{
+        height: 100%;
+        border-radius: var(--radius) 0 0 var(--radius);
+    }
+
+    .card-body{
+        padding: 2rem;
+    }
+
+    .card-text{
+        margin-bottom: 0;
+    }
+
+    .card-price{
+        margin: 1.75rem 0 1.85rem;
+    }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

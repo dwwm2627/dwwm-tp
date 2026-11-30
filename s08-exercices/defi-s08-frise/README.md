@@ -26,7 +26,7 @@ Le sémaphore, la pointe de Kerbrézen et le musée sont inventés pour le cours
 
 ## Les trois paliers
 
-- **Palier 1 : la carte d'une date** (guidé, 30 min). Fichiers `etape.html` et `style.css`, étapes sur la page du cours.
+- Palier 1 : la carte d'une date** (guidé, 30 min). Fichiers `etape.html` et `style.css`, étapes sur la page du cours.
 - **Palier 2 : la page de la frise** (semi-guidé, 45 min). Vous créez `index.html` et vous complétez `style.css`.
 - **Palier 3 : choisir un thème** (autonome). `logic.js` et ses tests, puis `app.js`, que vous créez.
   Tests : depuis `semaine-08`, `node --test defi-s08-frise.defi.test.js`.
@@ -43,7 +43,7 @@ Pour chaque palier, avant de dire « fini » :
 
 1. **Vous devez voir** : votre page ressemble à la maquette, à 375 px et à 1280 px
    (outils du navigateur, mode appareil).
-2. **Le validateur du W3C** : collez votre HTML dans l'onglet *Validate by Direct Input* : aucune erreur.
-3. **WAVE** (extension du navigateur) : aucune erreur, aucune erreur de contraste.
-4. **Lighthouse**, catégorie *Accessibilité* : 90 ou plus.
-5. **Au clavier** : avec Tab, chaque lien a un contour bien visible.
+1. **Le validateur du W3C** : collez votre HTML dans l'onglet *Validate by Direct Input* : aucune erreur.
+1. **WAVE** (extension du navigateur) : aucune erreur, aucune erreur de contraste.
+1. **Lighthouse**, catégorie *Accessibilité* : 90 ou plus.
+1. **Au clavier** : avec Tab, chaque lien a un contour bien visible.
