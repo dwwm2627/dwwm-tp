@@ -7,5 +7,8 @@
 
 export function openingMessage(museum, hour) {
   // TODO: replace the line below with your code.
-  return '';
+  if(hour >= 10 && hour < 18){
+    return `${museum.Nom_officiel} : ouvert jusqu'à 18 h`;
+  }
+  return `${museum.Nom_officiel} : fermé`;
 }
