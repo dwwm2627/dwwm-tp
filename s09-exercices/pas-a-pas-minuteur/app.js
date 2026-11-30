@@ -33,6 +33,10 @@ setTimeout(()=>{
         list.append(item);
     } 
 }, 2000);
+
+setTimeout(()=>{
+    message.textContent = "Encore un instant...";
+},1000);
 // ETAPE 4 - UNE LIGNE ECIRTE APRES QUI S'EXECUTE AVANT
 // ici apres setTimeout : executee AVANT son callback
 list.textContent='';
