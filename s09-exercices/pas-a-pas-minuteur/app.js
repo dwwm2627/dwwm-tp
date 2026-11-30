@@ -11,6 +11,7 @@ console.log('Données chargées :', MUSEUMS.length, 'musées', museumLabel);
 const button = document.querySelector('#action');
 // le paragraphe du message
 const message = document.querySelector("#message");
+const list = document.querySelector("#liste");
 // au clic : le visiteur sait que sa demande est partie
 button.addEventListener('click', ()=>{
     // Tout de suite : le message d'attente...
@@ -20,5 +21,15 @@ button.addEventListener('click', ()=>{
 setTimeout(()=>{
     // 2 secondes plus tard : le resume remplace l'attente
     message.textContent = `${MUSEUMS.length} musees`;
+// ETAPE 3 : ajout de la liste qui arrive avec le resume
+    // for...of: un <li> par musee, comme en semaine 8
+    for(const museum of MUSEUMS){
+        // un nouvel <li>
+        const item = document.createElement('li');
+        // son texte vient de la logique : museumLabel
+        item.textContent = museumLabel(museum);
+        // ajoute a la fin de la liste
+        list.append(item);
+    } 
 }, 2000);
 })
