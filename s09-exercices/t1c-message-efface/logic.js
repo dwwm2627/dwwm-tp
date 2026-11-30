@@ -5,5 +5,5 @@
 
 export function confirmationMessage(museum) {
   // TODO: replace the line below with your code.
-  return '';
+  return `${museum.Nom_officiel} ajouté aux favoris`;
 }

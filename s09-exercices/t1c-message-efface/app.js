@@ -10,4 +10,12 @@
 import { MUSEUMS } from '../data/musees-bretagne.js';
 import { confirmationMessage } from './logic.js';
 
-console.log('Données chargées :', MUSEUMS.length, 'musées', confirmationMessage);
+const button = document.querySelector('#action');
+const message = document.querySelector('#message');
+
+button.addEventListener('click', () => {
+  message.textContent = confirmationMessage(MUSEUMS[0]);
+  setTimeout(() => {
+    message.textContent = '';
+  }, 3000);
+});
