@@ -19,10 +19,12 @@ const list = document.querySelector('#liste');
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   const query = field.value;
-  message.innerHTML = `Résultats pour : <strong>${query}</strong>`;
+  message.textContent = `Résultats pour : ${query}`;
   const found = museums.filter((museum) => museum.name.includes(query) || museum.city.includes(query));
   list.textContent = '';
   for (const museum of found) {
-    list.innerHTML += `<li>${museum.name} - ${museum.city}</li>`;
+   const item = document.createElement('li');
+   item.textContent= `${museum.name} - ${museum.city}`;
+   list.append(item);
   }
 });
