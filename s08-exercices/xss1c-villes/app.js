@@ -12,9 +12,13 @@
 const form = document.querySelector('#ajout');
 const field = document.querySelector('#ville');
 const list = document.querySelector('#liste');
+const last = document.querySelector("#derniere");
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   const city = field.value;
-  list.innerHTML += `<li>${city}</li>`;
+  const item = document.createElement('li');
+  item.textContent = city;
+  list.append(item);
+  last.textContent = `Derniere ville ajoutee : ${city}`
 });
