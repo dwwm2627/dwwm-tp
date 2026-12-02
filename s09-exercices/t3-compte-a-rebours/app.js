@@ -9,4 +9,14 @@
 // puis « Ouvert ! », avec une seconde entre chaque.
 import { countdownSteps } from './logic.js';
 
-console.log('À faire', countdownSteps);
+const button = document.querySelector(`#action`);
+const counter = document.querySelector(`#compteur`);
+
+button.addEventListener(`click`, ()=>{
+    const steps = countdownSteps(10);
+    for(let i = 0; i < steps.length; i++){
+        setTimeout(()=>{
+            counter.textContent = steps[i];
+        }, i*1000);
+    };
+});

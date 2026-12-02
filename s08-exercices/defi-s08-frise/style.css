@@ -28,3 +28,106 @@
 }
 
 /* Palier 1 : écrivez vos règles sous cette ligne, une étape à la fois. */
+/* La page : police, les couleurs */
+body{
+  font-family: 'Atkison', sans-serif;
+  line-height: 1.5;
+  color: var(--couleur-encre);
+  background: var(--couleur-ecume);
+  margin: 0;
+}
+
+main{
+  padding: var(--espace-moyen);
+}
+
+/* La carte d'une date : un bloc blanc, la ligne a gauche */
+.etape{
+  position: relative;
+  max-width: 36rem;
+  margin: 1.5rem auto 0;
+  padding: var(--espace-grand) var(--espace-moyen) var(--espace-moyen);
+  background: #ffffff;
+  border: 2px solid var(--couleur-bord);
+  border-left: 4px solid var(--couleur-mer);
+  border-radius: 8px;
+}
+
+/* L'annee posee sur le haut de la carte (R1) */
+.etape-annee{
+  position: absolute;
+  top:-0.9rem;
+  left:var(--espace-moyen);
+  margin: 0;
+  padding: 0.125rem 0.75rem;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.875rem;
+  background: var(--couleur-mer);
+  border-radius: 999px;
+}
+
+/* Le titre de la date */
+.etape-titre{
+  margin:0;
+  font-size: 1.25rem;
+}
+
+/* le theme: une etiquette couleur sable */
+.etape-theme{
+  display: inline-block;
+  padding: 0.125rem 0.75rem;
+  background: var(--couleur-sable);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+/* le lien vers la salle */
+.etape-lien{
+  color: var(--couleur-mer);
+  font-weight: 700;
+}
+
+/* Le clavier : un contour epais */
+.etape-lien:focus-visible{
+  outline: 3px solid var(--couleur-encre);
+  outline-offset: 2px;
+}
+
+/* l'en-tete reste en haut quand on fait defiler (R2) */
+.entete{
+  position: sticky;
+  top:0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-petit);
+  padding: var(--espace-petit) var(--espace-moyen);
+  color: #fff;
+  background: var(--couleur-encre);
+}
+
+.entete-nom{
+  margin: 0;
+  font-weight: 700;
+}
+
+.menu{
+  display: flex;
+  gap:var(--espace-moyen);
+  margin:0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a{
+  color: #fff;
+}
+
+.menu a:focus-visible{
+  outline: 3px solid var(--couleur-sable);
+  outline-offset: 2px;
+}

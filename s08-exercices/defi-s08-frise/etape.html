@@ -3,15 +3,106 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>La frise du sémaphore - une date</title>
+    <title>Le semaphore de Kerbrezen - Musees de Bretagne</title>
     <link rel="stylesheet" href="style.css">
+
+    <script type="module" src="app.js"></script>
   </head>
   <body>
-    <main>
-      <h1>Une date de l'histoire</h1>
+    <header class="entete">
+      <p class="entete-nom">Musee de Bretagne</p>
+      <nav aria-label="Menu-principal">
+        <ul class="menu">
+          <li><a href="#frise">L'histoire</a></li>
+          <li><a href="#chiffres">Les chiffres</a></li>
+        </ul>
+      </nav>
+    </header>
 
-      <!-- Palier 1, étape 1 : écrivez la carte sous cette ligne. -->
+    <main class="page">
+      <section class="intro">
+        <img src="images/semaphore.svg" alt="Le semaphore, une maison en granit avec un grand mat, au bord de la mer" width="800" height="450">
+        <div>
+          <h1>Le semaphore de Kerbrezen</h1>
+          <p class="intro-lieu">Pointe de Kerbrezen</p>
+          <p>Pendant cent ans, des guetteurs ont surveille la  mer depuis ce semaphore. Ils envoyaient des messages aux navires avec les drapeaux du mat. Le batiment est aujourd'hui un musee</p>
+        </div>
+      </section>
 
+      <section id="frise" class="frise-section">
+        <h2>Cinq dates</h2>
+        <div class="choix-theme">
+          <label for="theme">Choisissez un theme</label>
+          <select id="theme">
+            <option value="tous">Tous les themes</option>
+            <option value="batiment">Le batiment</option>
+            <option value="technique">La technique</option>
+            <option value="musee">Le musee</option>
+          </select>
+          <p id="nombre"></p>
+        </div>
+        <ol class="frise" id="liste-dates">
+          <li>
+            <article class="etape">
+              <p class="etape-annee">1862</p>
+              <h3 class="etape-titre">La construction</h3>
+              <p>Des macons batissent le semaphore en granit, au bout de la pointe de Kerbrezen</p>
+              <p class="etape-theme">Le batiment</p>
+              <p><a href="#frise" class="etape-lien">Voie la salle</a></p>
+            </article>
+          </li>
+          <li>
+            <article class="etape">
+              <p class="etape-annee">1898</p>
+              <h3 class="etape-titre">Le telegraphe</h3>
+              <p>Un fil relie le semaphore a la ville : les messages des navires arrivent en quelques minutes</p>
+              <p class="etape-theme">La technique</p>
+              <p><a href="#frise" class="etape-lien">Voie la salle</a></p>
+            </article>
+          </li>
+          <li>
+            <article class="etape">
+              <p class="etape-annee">1931</p>
+              <h3 class="etape-titre">La lampe electrique</h3>
+              <p>Une lampe electrique remplace la lampe a petrole : on voit les signaux de nuit</p>
+              <p class="etape-theme">La technique</p>
+              <p><a href="#frise" class="etape-lien">Voie la salle</a></p>
+            </article>
+          </li>
+          <li>
+            <article class="etape">
+              <p class="etape-annee">1974</p>
+              <h3 class="etape-titre">La fermeture</h3>
+              <p>Les radars remplacent les guetteurs : le semaphore ferme ses portes</p>
+              <p class="etape-theme">Le batiment</p>
+              <p><a href="#frise" class="etape-lien">Voie la salle</a></p>
+            </article>
+          </li>
+          <li>
+            <article class="etape">
+              <p class="etape-annee">2011</p>
+              <h3 class="etape-titre">Le musee</h3>
+              <p>La commune restaure le batiment et y ouvre un musee</p>
+              <p class="etape-theme">Le musee</p>
+              <p><a href="#frise" class="etape-lien">Voie la salle</a></p>
+            </article>
+          </li>
+        </ol>
+      </section>
+
+      <section id="chiffres">
+        <h2>En chiffres</h2>
+        <ul class="chiffres">
+          <li><strong class="chiffre">1862</strong> l'annee de la construction</li>
+          <li><strong class="chiffre">18 m</strong> la hauteur du mat</li>
+          <li><strong class="chiffre">100 ans</strong> de guet, jour et nuit</li>
+        </ul>
+      </section>
     </main>
+    <footer class="pied">
+      <p>Musee du semaphore de Kerbrezen, ouvert d'avril a octobre</p>
+      <p>Musee invente pour le cours DWWM, Illustration dessinee pour le cours; police Atkinson Hyperlegible (SIL OFL 1.1) : voir CREDITS.md</p>
+    </footer>
+
   </body>
 </html>

@@ -6,6 +6,10 @@
 // Lancez les tests : node --test t3-compte-a-rebours.test.js
 
 export function countdownSteps(from) {
-  // TODO: replace the line below with your code.
-  return [];
+  const steps = [];
+  for(let n = from; n >= 1; n--){
+    steps.push(`${n}`);
+  }
+  steps.push(`Ouvert !`);
+  return steps;
 }
