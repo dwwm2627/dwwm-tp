@@ -10,4 +10,10 @@ import { cityCountLater } from './logic.js';
 
 const button = document.querySelector('#charger');
 const status = document.querySelector('#etat');
-console.log('Prêt', button, status, cityCountLater);
+
+button.addEventListener(`click`, ()=>{
+    status.textContent = `Chargement...`;
+    cityCountLater(`Rennes`).then((text)=>{
+        status.textContent = text;
+    });
+});

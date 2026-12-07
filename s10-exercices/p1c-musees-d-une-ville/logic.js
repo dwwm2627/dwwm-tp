@@ -8,5 +8,5 @@ import { loadMuseumsOfCity } from '../data/museum-db.js';
 
 export function cityCountLater(city) {
   // TODO: add a then to the line below, so that the promise gives the text and not the array.
-  return loadMuseumsOfCity(city);
+  return loadMuseumsOfCity(city).then((museums)=> `${city} : ${museums.length} musées`);
 }
