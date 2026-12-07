@@ -5,6 +5,14 @@
 import { loadMuseum, loadMuseumsOfCity } from '../data/museum-db.js';
 
 export function cityMuseumNames(id) {
-  // Étape 3 : remplacez la ligne provisoire ci-dessous.
-  return loadMuseum(id).then(() => loadMuseumsOfCity('Quimper'));
+//ETAPE 3 - LA LOGIQUE : DEUX DEMANDES A LA SUITE
+// PREMIERE DEMANDE : LE MUSEE QUI A CET IDENTIFIANT
+  return loadMuseum(id)
+  // then 1 : il arrive, on demande ceux de sa ville
+  .then((museum)=> loadMuseumsOfCity(museum.Ville))
+  // then 2 : la liste arrive, on garde les noms
+  .then((museums)=> museums.map((item)=> item.Nom_officiel));
 }
+
+
+// return loadMuseum(id).then((museum)=> loadMuseumsOfCity(museum.Ville)).then((museums)=> museums.map((item)=> item.Nom_officiel));
