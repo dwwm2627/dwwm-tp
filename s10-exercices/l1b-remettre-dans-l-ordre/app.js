@@ -8,24 +8,30 @@ import { filterByCity } from './logic.js';
 const list = document.querySelector('#liste');
 const search = document.querySelector('#recherche');
 
-// On affiche seulement les musées gardés
-  showList(filterByCity(MUSEUMS, search.value));
-// append : on ajoute le li dans la liste
-    list.append(item);
-});
-// Au chargement : tous les musées
-showList(MUSEUMS);
-// Pour chaque musée du tableau
-  for (const museum of museums) {
-// input : à chaque caractère tapé
-search.addEventListener('input', () => {
-// Son texte : le nom, puis la ville
-    item.textContent = `${museum.name} - ${museum.city}`;
-  }
-}
+
 // showList : affiche un li par musée
 function showList(museums) {
-// createElement : un nouveau li
-    const item = document.createElement('li');
 // On vide la liste avant de la remplir
   list.textContent = '';
+// Pour chaque musée du tableau
+  for (const museum of museums) {
+    // createElement : un nouveau li
+    const item = document.createElement('li');
+    // Son texte : le nom, puis la ville
+    item.textContent = `${museum.name} - ${museum.city}`;
+    // append : on ajoute le li dans la liste
+    list.append(item);
+  }
+}
+
+// Au chargement : tous les musées
+showList(MUSEUMS);
+    
+// input : à chaque caractère tapé
+search.addEventListener('input', () => {
+  // On affiche seulement les musées gardés
+  showList(filterByCity(MUSEUMS, search.value));
+});  
+
+
+
