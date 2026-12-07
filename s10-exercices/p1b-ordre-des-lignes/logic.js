@@ -9,9 +9,8 @@
 import { loadMuseum } from '../data/museum-db.js';
 
 export function upperNameLater(id) {
-  // const upperPromise = namePromise.then((name) => name.toUpperCase());
-  // return upperPromise;
-  // const namePromise = museumPromise.then((museum) => museum.Nom_officiel);
-  // const museumPromise = loadMuseum(id);
-  return loadMuseum(id);
+  const museumPromise = loadMuseum(id);
+  const namePromise = museumPromise.then((museum) => museum.Nom_officiel);
+  const upperPromise = namePromise.then((name) => name.toUpperCase());
+  return upperPromise;
 }
