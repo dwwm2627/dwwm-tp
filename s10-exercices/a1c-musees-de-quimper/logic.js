@@ -5,8 +5,8 @@
 // Lancez les tests : npx vitest run a1c-musees-de-quimper.test.js
 import { loadMuseumsOfCity } from '../data/museum-db.js';
 
-export function namesInCity(city) {
+export async function namesInCity(city) {
   // TODO: replace the two lines below with your code.
-  loadMuseumsOfCity(city);
-  return [];
+  const museums = await loadMuseumsOfCity(city);
+  return museums.map((museum)=> museum.Nom_officiel);
 }

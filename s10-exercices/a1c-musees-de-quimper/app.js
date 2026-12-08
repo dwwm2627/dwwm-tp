@@ -12,10 +12,20 @@ import { namesInCity } from './logic.js';
 
 const button = document.querySelector('#charger');
 const message = document.querySelector('#message');
+const list = document.querySelector(`#liste`);
 
-function show() {
+async function show() {
   message.textContent = 'Chargement...';
-  console.log('À faire', namesInCity);
+  
+  const names = await namesInCity(`Quimper`);
+  message.textContent = `${names.length} musees a Quimper`;
+
+  list.textContent =``;
+  for(const name of names){
+    const item = document.createElement(`li`);
+    item.textContent = name;
+    list.append(item);
+  }
 }
 
 button.addEventListener('click', show);
