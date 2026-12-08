@@ -16,11 +16,15 @@ function addLine(text) {
 }
 
 // Étape 1 : à réécrire avec async et await.
-function showMuseum() {
+// async : cette fonction a le droit d'attendre
+async function showMuseum() {
+  // affiche tout de suite avant la reponse
   message.textContent = 'Chargement...';
-  loadMuseum('M0194').then((museum) => {
-    message.textContent = `${museum.Nom_officiel} - ${museum.Ville}`;
-  });
+  // await : la fonction attend ici le musee
+  const museum = await loadMuseum(`M0194`);
+  // la suite s'execute quqnd le nusee est arrive
+  message.textContent = `${museum.Nom_officiel} - ${museum.Ville}`;
+  // ancienne methode : loadMuseum('M0194').then((museum) => {}
 }
 
 // Étape 3 : à réécrire avec async et await, puis à compléter.

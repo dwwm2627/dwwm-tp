@@ -3,6 +3,10 @@
 import { loadMuseum } from '../data/museum-db.js';
 
 // Étape 2 : à réécrire avec async et await.
-export function cityOf(id) {
-  return loadMuseum(id).then((museum) => museum.Ville);
+// async : cityOf renvoie toujours une promesse
+export async function cityOf(id) {
+  // await : on attend le musee demande
+  const museum = await loadMuseum(id)
+  // return : la promesse de cityOf donne la ville
+  return museum.Ville;
 }
