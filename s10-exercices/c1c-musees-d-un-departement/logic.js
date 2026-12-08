@@ -6,8 +6,10 @@
 // Lancez les tests (depuis s10-exercices) : npx vitest run c1c-musees-d-un-departement.test.js
 import { loadMuseums } from '../data/museum-db.js';
 
-export function departmentCount(department) {
+export async function departmentCount(department) {
   // TODO: replace the two lines below with your code.
-  console.log(loadMuseums, department);
-  return '';
+  const museums = await loadMuseums();
+  const found = museums.filter((museum) => museum.Departement === department);
+
+  return `${department} : ${found.length} musees`;
 }

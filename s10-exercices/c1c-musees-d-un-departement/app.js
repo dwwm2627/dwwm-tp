@@ -6,4 +6,8 @@ import { departmentCount } from './logic.js';
 
 const button = document.querySelector('#charger');
 const status = document.querySelector('#etat');
-console.log('Prêt', button, status, departmentCount);
+
+button.addEventListener(`click`, async ()=>{
+    status.textContent = `Chargement ...`
+    status.textContent = await departmentCount(`Morbihan`);
+})
