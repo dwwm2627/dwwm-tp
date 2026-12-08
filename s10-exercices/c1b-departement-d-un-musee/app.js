@@ -7,11 +7,11 @@ const button = document.querySelector('#charger');
 const status = document.querySelector('#etat');
 
 // Trou 1 : la fonction de l'écouteur doit avoir le droit d'attendre : un mot devant ().
-button.addEventListener('click', () => {
+button.addEventListener('click', async () => {
   // Le message d'attente, tout de suite
   status.textContent = 'Chargement...';
   // Trou 2 : un mot devant departmentOf, pour recevoir le texte et pas la promesse.
-  const department = departmentOf('M0228');
+  const department = await departmentOf('M0228');
   // Le département, dans la page
   status.textContent = department;
 });

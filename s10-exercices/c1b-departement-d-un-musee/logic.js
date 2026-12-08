@@ -6,9 +6,9 @@
 import { loadMuseum } from '../data/museum-db.js';
 
 // Trou 1 : écrivez le mot qui donne à cette fonction le droit d'attendre, devant function.
-export function departmentOf(id) {
+export async function departmentOf(id) {
   // Trou 2 : écrivez le mot qui attend la promesse, devant loadMuseum.
-  const museum = loadMuseum(id);
+  const museum = await loadMuseum(id);
   // Le département du musée
   return museum.Departement;
 }
