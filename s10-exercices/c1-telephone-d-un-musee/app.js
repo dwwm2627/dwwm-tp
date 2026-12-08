@@ -7,4 +7,10 @@ import { phoneOf } from './logic.js';
 
 const button = document.querySelector('#charger');
 const status = document.querySelector('#etat');
-console.log('Prêt', button, status, phoneOf);
+
+
+button.addEventListener(`click`, async ()=> {
+    status.textContent = `Chargement...`;
+    const text = await phoneOf(`M0194`);
+    status.textContent = text;
+})

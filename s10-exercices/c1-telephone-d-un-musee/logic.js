@@ -6,8 +6,9 @@
 // Lancez les tests (depuis s10-exercices) : npx vitest run c1-telephone-d-un-musee.test.js
 import { loadMuseum } from '../data/museum-db.js';
 
-export function phoneOf(id) {
+export async function phoneOf(id) {
   // TODO: replace this function with the code of the course page.
-  console.log(loadMuseum, id);
-  return '';
+  const museum = await loadMuseum(id);
+ 
+  return `${museum.Nom_officiel} : ${museum.Telephone}`;
 }
