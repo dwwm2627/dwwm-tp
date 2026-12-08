@@ -8,11 +8,11 @@
 import { loadMuseum, loadMuseumsOfCity } from '../data/museum-db.js';
 
 export async function labelOf(id) {
-  const museum = loadMuseum(id);
+  const museum = await loadMuseum(id);
   return `${museum.Nom_officiel} (${museum.Ville})`;
 }
 
 export async function countIn(city) {
   const museums = await loadMuseumsOfCity(city);
-  museums.length;
+  return museums.length;
 }

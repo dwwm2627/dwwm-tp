@@ -7,7 +7,7 @@ const button = document.querySelector('#charger');
 const status = document.querySelector('#etat');
 const list = document.querySelector('#liste');
 
-function show() {
+async function show() {
   status.textContent = 'Chargement...';
   list.textContent = '';
   status.textContent = await labelOf('M0194');
