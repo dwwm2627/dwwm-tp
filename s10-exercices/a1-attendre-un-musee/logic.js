@@ -4,8 +4,8 @@
 // Lancez les tests : npx vitest run a1-attendre-un-musee.test.js
 import { loadMuseum } from '../data/museum-db.js';
 
-export function museumCity(id) {
+export async function museumCity(id) {
   // TODO: replace the two lines below with your code.
-  loadMuseum(id);
-  return '';
+  const museum = await loadMuseum(id);
+  return museum.Ville;
 }

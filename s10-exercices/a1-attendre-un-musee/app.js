@@ -8,9 +8,11 @@ import { museumCity } from './logic.js';
 const button = document.querySelector('#charger');
 const message = document.querySelector('#message');
 
-function show() {
+async function show() {
   message.textContent = 'Chargement...';
-  console.log('À faire', museumCity);
+
+  const city = await museumCity(`M0194`);
+  message.textContent = `Le musee M0194 est a ${city}`
 }
 
 button.addEventListener('click', show);
