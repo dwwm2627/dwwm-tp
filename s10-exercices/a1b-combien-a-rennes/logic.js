@@ -5,8 +5,8 @@
 // Lancez les tests : npx vitest run a1b-combien-a-rennes.test.js
 import { loadMuseumsOfCity } from '../data/museum-db.js';
 
-export function countInCity(city) {
+export async function countInCity(city) {
   // TODO: replace the two lines below with your code.
-  loadMuseumsOfCity(city);
-  return -1;
+  const museums = await loadMuseumsOfCity(city);
+  return museums.length;
 }

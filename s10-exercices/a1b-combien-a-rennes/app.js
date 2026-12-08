@@ -11,9 +11,12 @@
 import { countInCity } from './logic.js';
 
 const button = document.querySelector('#charger');
+const message = document.querySelector(`#message`);
 
-function show() {
-  console.log('À faire', countInCity);
+async function show() {
+  message.textContent =`Chargement ...`
+  const count = await countInCity(`Rennes`);
+  message.textContent = `${count} musees a Rennes`; 
 }
 
 button.addEventListener('click', show);
