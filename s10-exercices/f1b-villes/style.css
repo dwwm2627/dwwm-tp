@@ -52,3 +52,7 @@ label {
 }
 
 /* Trou 4 : écrivez ici la classe .resume (du gras : font-weight: 700; et du bleu : color: #1f5fbf;). */
+.resume {
+  font-weight: 700;
+  color: #1f5fbf;
+}

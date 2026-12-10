@@ -5,8 +5,11 @@
 
 export async function loadCities(url) {
   // Trou 1 : remplacez undefined par la requête : fetch demande l'adresse url, await attend la réponse.
-  const response = undefined;
+  const response = await fetch(url);
   // Trou 2 : si la réponse n'est pas ok, renvoyez null (trois lignes : if, return, accolade).
+  if(!response.ok){
+    return null;
+  }
 
   // json() transforme la réponse en objets JavaScript
   const result = await response.json();

@@ -12,9 +12,14 @@ async function start() {
   // Le message, caché au départ
   message.hidden = true;
   // On attend les villes : un tableau, ou null
-  const cities = await loadCities('../data/musees-bretagne.json');
+  const cities = await loadCities('../data/absent.json');
   // Trou 5 : si cities vaut null, écrivez « Les villes n'ont pas pu être chargées. » dans message,
   // montrez le paragraphe (hidden à false), puis arrêtez la fonction (return).
+  if (cities === null){
+    message.textContent = `Les villes n'ont pas pu etre chargees.`
+    message.hidden = false;
+    return;
+  }
 
   // Le résumé : le nombre de villes
   summary.textContent = `${cities.length} villes`;
