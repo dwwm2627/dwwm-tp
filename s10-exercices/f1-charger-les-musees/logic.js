@@ -7,6 +7,15 @@
 // Lancez les tests depuis s10-exercices : npx vitest run f1-charger-les-musees.test.js
 
 export async function loadMuseums(url) {
-  // TODO: replace the line below with your code.
-  return [];
+  // fetch demande l'adresse ; await attend la réponse
+  const response = await fetch(url);
+  // Réponse pas ok (404, 500...) : rien à lire
+  if (!response.ok) {
+    // null : « pas de musées », la page le dira
+    return null;
+  }
+  // json() transforme la réponse en objets JavaScript
+  const result = await response.json();
+  // data : le tableau des musées, dans la réponse
+  return result.data;
 }

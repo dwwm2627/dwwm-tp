@@ -18,4 +18,23 @@ function showList(museums) {
   }
 }
 
-console.log('À écrire : start', typeof loadMuseums, typeof showList);
+// async : cette fonction peut attendre (await)
+async function start() {
+  // Le paragraphe du message, caché au départ
+  const message = document.querySelector('#message');
+  // On attend les musées : un tableau, ou null
+  const museums = await loadMuseums('../data/musees-bretagne.json');
+  // null : la réponse n'était pas ok, on le dit
+  if (museums === null) {
+    // Le message pour le visiteur
+    message.textContent = 'Les musées n\'ont pas pu être chargés.';
+    // hidden à false : le paragraphe devient visible
+    message.hidden = false;
+    // return : on s'arrête ici
+    return;
+  }
+  // La liste, avec les musées reçus
+  showList(museums);
+}
+// On lance la fonction
+start();
