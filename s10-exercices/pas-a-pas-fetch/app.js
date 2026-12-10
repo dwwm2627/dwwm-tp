@@ -33,7 +33,7 @@ async function start(){
    try{
 
   // fetch demande le fichier : await attend la reponse
-  const response = await fetch(`https://musees.invalid/`);
+  const response = await fetch(buildMuseumsUrl());
 
  
   // status : le code de status , ok : true de 200 a 299
