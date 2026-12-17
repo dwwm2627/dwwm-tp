@@ -8,3 +8,15 @@ const names = [
   'musée de Pont-Aven',
   'musée départemental breton',
 ];
+
+//Dans le paragraphe `#resume`, écrivez `5 musées`, avec la longueur du tableau (`names.length`).
+document.querySelector(`#resume`).textContent = `${names.length} musées`;
+
+//Pour chaque nom du tableau : créez un élément `li`, mettez-y le nom (sans `innerHTML`), puis ajoutez-le à la liste `#liste`.
+
+const liste = document.querySelector(`#liste`);
+for(const name of names){
+  const item = document.createElement('li');
+  item.textContent = name;
+  liste.append(item);
+}
