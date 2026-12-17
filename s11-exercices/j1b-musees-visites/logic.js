@@ -10,7 +10,7 @@ export function addVisit(visits, id) {
     return [...visits];
   }
   // Trou 1 : renvoyez un nouveau tableau, les visites puis id (spread).
-  return [];
+  return [...visits, id];
 }
 
 export function readVisits(text) {
@@ -19,5 +19,5 @@ export function readVisits(text) {
     return [];
   }
   // Trou 2 : renvoyez le tableau obtenu avec JSON.parse(text).
-  return ['?'];
+  return JSON.parse(text);
 }

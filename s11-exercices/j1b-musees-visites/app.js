@@ -8,7 +8,7 @@
 // rechargez la page : le résumé et les deux coches sont toujours là.
 import { MUSEUMS } from '../data/musees-bretagne.js';
 import { addVisit, readVisits } from './logic.js';
-console.log('À compléter :', addVisit, readVisits);
+
 
 // One key per page: every page opened with Live Preview shares the same localStorage.
 const KEY = 'j1b-visites';
@@ -19,13 +19,14 @@ const clearButton = document.querySelector('#vider');
 const museums = MUSEUMS.filter((museum) => museum.Departement === 'Morbihan');
 
 // Trou 5, ligne A : remplacez [] par readVisits(localStorage.getItem(KEY)).
-let visits = [];
+let visits = readVisits(localStorage.getItem(KEY));
 
 // A click on a museum calls this function.
 function choose(id) {
   // Ajoute la visite : un nouveau tableau
   visits = addVisit(visits, id);
   // Trou 5, ligne B : enregistrez visits sous KEY (setItem et JSON.stringify).
+  localStorage.setItem(KEY, JSON.stringify(visits));
   showPage();
 }
 
