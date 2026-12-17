@@ -13,7 +13,7 @@ const list = document.querySelector('#liste');
 const clearButton = document.querySelector('#vider');
 
 // Les favoris : un tableau d'identifiants. Étape 2 : cette ligne change.
-let favorites = [];
+let favorites = loadFavorites();
 
 // Already written: the number of favourites and their identifiers.
 function showSummary() {
@@ -41,8 +41,29 @@ clearButton.addEventListener('click', () => {
 });
 
 // Étape 1 — Un clic sur un musée appelle cette fonction.
+// Enregistrer
 function choose(id) {
-  // Étape 1 : écrivez ici.
+  //spread : un nouveau tableau avec cet identifiant en plus
+  favorites = [...favorites, id];
+  // JSON.stringify : le tableau devient un texte
+  const text = JSON.stringify(favorites);
+  //setItem : range ce texte dans le navigateur, sous KEY
+  localStorage.setItem(KEY, text);
+  //Met a jour le resume de la page
+  showSummary();
 }
 
 // Étape 2 — sous cette ligne : la fonction loadFavorites().
+// relire
+//Relit les favoris range sous KEY, ou null si rien
+function loadFavorites(){
+  //getItem : le texte range sous KEY, ou null si rien
+  const text = localStorage.getItem(KEY);
+  //Rien d'enregistrer : on part d'un tableau vide
+  if(text === null){
+    //tableau vide : aucun favori
+    return [];
+  }
+  //JSON.parse : le text redevient un tableau
+  return JSON.parse(text);
+}
